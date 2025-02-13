@@ -10,7 +10,13 @@ This is an express project. The database is made with mangoDB.
    npm install
    ```
 
-2. Start the app
+2. Create the database
+
+   ```
+   #TODO
+   ```
+
+3. Start the app
 
    ```bash
     node server.js
