@@ -13,5 +13,5 @@ This is an express project. The database is made with mangoDB.
 2. Start the app
 
    ```bash
-    npx expo start
+    node server.js
    ```
