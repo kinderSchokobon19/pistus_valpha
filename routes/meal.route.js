@@ -1,5 +1,5 @@
 import express from "express";
-import Meal from "../models/Meal.js";
+import Meal from "../models/meal.model.js";
 
 const MealRouter = express.Router();
 

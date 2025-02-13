@@ -1,5 +1,4 @@
 import express from "express";
-import mongoose from "mongoose";
 import Planning from "../models/plannings.model.js";
 
 const router = express.Router();

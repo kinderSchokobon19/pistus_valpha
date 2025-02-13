@@ -1,5 +1,5 @@
 import express from "express";
-import Profile from "../models/Profile.js";
+import Profile from "../models/profil.model.js";
 
 const Profilerouter = express.Router();
 

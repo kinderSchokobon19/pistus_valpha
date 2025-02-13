@@ -1,5 +1,4 @@
 import express from "express";
-import mongoose from "mongoose";
 import Annonce from "../models/annonces.model.js";
 
 const router = express.Router();

@@ -1,5 +1,5 @@
 import express from "express";
-import EventType from "../models/EventType.js";
+import EventType from "../models/eventType.model.js";
 
 const eventTypeRouter = express.Router();
 

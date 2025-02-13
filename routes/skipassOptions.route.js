@@ -1,5 +1,5 @@
 import express from "express";
-import SkipassOptions from "../models/SkipassOptions.js";
+import SkipassOptions from "../models/skipassOptions.model.js";
 
 const SkiPassRouter = express.Router();
 

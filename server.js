@@ -47,5 +47,6 @@ if (process.env.NODE_ENV === "production") {
 
 app.listen(PORT, () => {
     connectDB();
+    console.log(process.env);
     console.log(`serveur hébergé sur http://localhost:${PORT}`)
 });
