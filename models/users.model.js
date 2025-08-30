@@ -1,33 +1,42 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-    nom:{
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: { // hashed
         type: String,
         required: true
     },
-    prenom:{
+    firstname: {
         type: String,
-        required: true
     },
-    mail:{
+    lastname: {
         type: String,
-        required: true
+    },
+    isVerified: {
+        type: Boolean,
+        default: false
+    },
+    verificationCode: {
+        type: String,
+    },
+    verificationExpires: {
+        type: Date
     },
     room: {
         type: String,
-        required: true
     },
     status : {
         type: String,
-        required: true
     },
     contacts: {
         type: String,
-        required: false
     },
     regime: {
         type: String,
-        required: true
     }
 }, {
     timestamps: true

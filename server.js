@@ -2,8 +2,9 @@ import express from "express";
 import dotenv from "dotenv";   
 import { connectDB } from "./config/db.js";
 import path from 'path';
-import userRoutes from "./routes/user.routes.js";
 import cors from "cors";
+
+import userRoutes from "./routes/user.routes.js";
 import annonceRoutes from './routes/annonce.route.js';
 import planningRoutes from './routes/planning.route.js';
 import routerEquipment from './routes/equipment.route.js';
@@ -14,6 +15,7 @@ import eventTypeRouter from "./routes/eventType.route.js";
 import MealRouter from "./routes/meal.route.js";
 import Profilerouter from "./routes/profil.route.js";
 import SkiPassRouter from "./routes/skipassOptions.route.js";
+import customRouter from "./routes/custom.route.js";
 
 
 dotenv.config();
@@ -36,6 +38,7 @@ app.use('/wacsevents', WacsEventRouter);
 app.use('/skipass', SkiPassRouter);
 app.use('/profile', Profilerouter);
 app.use('/eventtype', eventTypeRouter);
+app.use('/custom', customRouter);
 
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "/frontend/build")));
