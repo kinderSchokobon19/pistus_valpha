@@ -48,7 +48,13 @@ if (process.env.NODE_ENV === "production") {
     app.use('*', express.static(path.join(__dirname, "client", "build")));
 };
 
-app.listen(PORT, () => {
+// Écoute sur toutes les interfaces
+app.listen(PORT, '0.0.0.0', () => {
     connectDB();
-    console.log(`serveur hébergé sur http://localhost:${PORT}`)
+  console.log(`Server running on http://0.0.0.0:${PORT}`);
 });
+
+//app.listen(PORT, () => {
+//    connectDB();
+//    console.log(`serveur hébergé sur http://localhost:${PORT}`)
+//});

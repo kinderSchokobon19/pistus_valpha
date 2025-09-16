@@ -124,7 +124,7 @@ router.post("/login", async (req, res) => {
     });
 
     // Successful login
-    res.json({ session: { token: token, user: {email: email} }});
+    res.json({ session: { token: token, user: {email: email, admin: user.admin, staff: user.staff} }});
 
   } catch (err) {
     console.log(err);
@@ -154,7 +154,7 @@ router.post("/request-reset", async (req, res) => {
     // Send email
     await sendPasswordResetEmail(email, token);
 
-    res.json({ message: "Password reset email sent" });
+    res.json({ message: "Password reset email sent", email: email });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -192,6 +192,10 @@ router.post("/reset-password", async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
+});
+
+router.post('/delete-account', async (req, res) => {
+  //TODO
 });
 
 export default router;

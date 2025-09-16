@@ -25,13 +25,19 @@ const userSchema = new mongoose.Schema({
         type: String,
     },
     verificationExpires: {
-        type: Date
+        type: Date,
     },
     resetPasswordToken: {
-        type: String
+        type: String,
     },
     resetPasswordExpires: {
-        type: Date
+        type: Date,
+    },
+    admin: {
+        type: Boolean,
+    },
+    staff: {
+        type: Boolean,
     },
     room: {
         type: String,
