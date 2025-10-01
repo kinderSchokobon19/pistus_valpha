@@ -1,6 +1,7 @@
 import express from "express";
 import Profile from "../models/profil.model.js";
-const { verifyToken } = require('./auth.middleware.js');
+import { verifyToken } from "./auth.middleware.js";
+
 const Profilerouter = express.Router();
 
 
