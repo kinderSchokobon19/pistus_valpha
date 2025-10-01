@@ -1,10 +1,10 @@
 import express from "express";
 import Profile from "../models/profil.model.js";
-
+const { verifyToken } = require('./auth.middleware.js');
 const Profilerouter = express.Router();
 
 
-Profilerouter.get("/", async (req, res) => {
+Profilerouter.get("/", verifyToken, async (req, res) => {
     try {
         const profiles = await Profile.find().populate("me emergency_contact apartment equipment skipass_options activities");
         res.status(200).json(profiles);
@@ -14,7 +14,7 @@ Profilerouter.get("/", async (req, res) => {
 });
 
 
-Profilerouter.get("/:id", async (req, res) => {
+Profilerouter.get("/:id", verifyToken, async (req, res) => {
     try {
         const profile = await Profile.findById(req.params.id).populate("me emergency_contact apartment equipment skipass_options activities");
         if (!profile) {
@@ -27,7 +27,7 @@ Profilerouter.get("/:id", async (req, res) => {
 });
 
 
-Profilerouter.post("/", async (req, res) => {
+Profilerouter.post("/", verifyToken, async (req, res) => {
     try {
         const newProfile = new Profile(req.body);
         const savedProfile = await newProfile.save();
@@ -38,7 +38,7 @@ Profilerouter.post("/", async (req, res) => {
 });
 
 
-Profilerouter.put("/:id", async (req, res) => {
+Profilerouter.put("/:id", verifyToken, async (req, res) => {
     try {
         const updatedProfile = await Profile.findByIdAndUpdate(req.params.id, req.body, { new: true }).populate("me emergency_contact apartment equipment skipass_options activities");
         if (!updatedProfile) {
@@ -51,7 +51,7 @@ Profilerouter.put("/:id", async (req, res) => {
 });
 
 
-Profilerouter.delete("/:id", async (req, res) => {
+Profilerouter.delete("/:id", verifyToken, async (req, res) => {
     try {
         const deletedProfile = await Profile.findByIdAndDelete(req.params.id);
         if (!deletedProfile) {
