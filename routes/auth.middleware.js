@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const verifyToken = (req, res, next) => {
+export const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) return res.status(401).json({ message: 'Token manquant' });
@@ -15,5 +15,3 @@ const verifyToken = (req, res, next) => {
         return res.status(403).json({ message: 'Token invalide' });
     }
 };
-
-module.exports = { verifyToken };
